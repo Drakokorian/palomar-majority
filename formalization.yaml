@@ -1,0 +1,132 @@
+version: v0.4
+project:
+  name: Four colours suffice for strong majority edge-colouring
+  description: Every finite simple graph with no leaf adjacent to a vertex of degree two admits
+    an edge-colouring with four colours in which each colour occupies at most half the other edges
+    meeting any given edge. A triangle with a pendant edge shows that four colours are necessary.
+  authors:
+  - Daniel Cahill
+  license: MIT
+  responsible_maintainers:
+  - Daniel Cahill
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C15
+sources:
+- title: Four colours suffice for strong majority edge-colouring
+  authors:
+  - Daniel Cahill
+  id: https://hexagonmath.org/2612.10467v1
+  location: https://hexagonmath.org/2612.10467v1
+  type: paper
+  relationship: formalizes
+  note: Daniel Cahill directed the work. AI contributions are recorded under automation.
+  license: unknown
+  author_endorsement: participated
+- title: Strong majority colorings of graphs
+  id: https://arxiv.org/abs/2605.23828
+  type: paper
+  relationship: background
+  note: Conjecture 14 supplies the problem and admissibility condition.
+  authors:
+  - R. Kalinowski
+  - M. Kamyczura
+  - M. Pilśniak
+  - M. Woźniak
+- title: Strong Majority Edge-Coloring
+  id: https://arxiv.org/abs/2607.00212
+  type: paper
+  relationship: background
+  note: The earlier five-colour bound and short-path method.
+  authors:
+  - S. Antoniuk
+  - M. Prorok
+  - N. Salia
+- title: The Hilton–Zhao conjecture is true for graphs with maximum degree 4
+  id: https://arxiv.org/abs/1703.00959
+  type: paper
+  relationship: background
+  note: Lemma 1 motivates the critical-subgraph strategy.
+  authors:
+  - D. W. Cranston
+  - L. Rabern
+related_formalizations:
+- id: https://hexagonmath.org/src/2612.10467v1
+  relationship: adapts
+  note: Port of the Lean 4.10.0 proof accompanying the preprint. The modules are combined in dependency
+    order, with updated list lemmas and explicit binders.
+- id: https://demonstrandum-research.org/p/strong-majority/
+  relationship: other
+  note: Related formal work on the five-colour bound and special cases. No dependency on that implementation.
+status:
+  scope: Vertices are numbered from zero. Each edge occurs exactly once with its smaller endpoint
+    first. The endpoint degree sum cannot be three. This excludes exactly the forbidden leaf configuration.
+    Isolated vertices and isolated edges are allowed. The paw satisfies the hypotheses but admits
+    no colouring with three colours.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT (version unrecorded)
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Lean 4.37.1 with its standard library. Lean tactics and kernel reduction, Lake builds,
+      axiom inspection and Comparator.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: Apple silicon for the port. Earlier hardware not tracked.
+    prompting_notes: Preserve the hypotheses and conclusions of the preprint and verify the port
+      against an isolated statement.
+  spend_usd: not tracked
+  notes: OpenAI Codex (GPT, original version unspecified) developed the mathematical argument, Lean
+    proofs, checks and draft. OpenAI Codex (GPT-6) ported the proof to Lean 4.37.1, prepared the
+    standalone statement and ran local checks. Daniel Cahill directed the research. No independent
+    human peer review or priority determination is claimed.
+fidelity:
+  divergences: Vertices are numbered from zero. Each edge occurs exactly once with its smaller endpoint
+    first. The endpoint degree sum cannot be three. This excludes exactly the forbidden leaf configuration.
+    Isolated vertices and isolated edges are allowed. The paw satisfies the hypotheses but admits
+    no colouring with three colours.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Automated local checks of the named declarations, including Lean and Nanoda replay. No
+    separate human review is asserted.
+alignment:
+  namespace: Majority
+  statements:
+  - source: Conjecture 14, universal upper bound
+    lean: Majority.strong_majority_four
+    module: Solution
+    status: proved
+    note: Vertices are numbered from zero. Each edge occurs exactly once with its smaller endpoint
+      first. The endpoint degree sum cannot be three. This excludes exactly the forbidden leaf configuration.
+      Isolated vertices and isolated edges are allowed. The paw satisfies the hypotheses but admits
+      no colouring with three colours.
+  - source: Sharpness example, admissibility
+    lean: Majority.paw_admissible
+    module: Solution
+    status: proved
+    note: Vertices are numbered from zero. Each edge occurs exactly once with its smaller endpoint
+      first. The endpoint degree sum cannot be three. This excludes exactly the forbidden leaf configuration.
+      Isolated vertices and isolated edges are allowed. The paw satisfies the hypotheses but admits
+      no colouring with three colours.
+  - source: Sharpness example, three-colour impossibility
+    lean: Majority.paw_sharp
+    module: Solution
+    status: proved
+    note: Vertices are numbered from zero. Each edge occurs exactly once with its smaller endpoint
+      first. The endpoint degree sum cannot be three. This excludes exactly the forbidden leaf configuration.
+      Isolated vertices and isolated edges are allowed. The paw satisfies the hypotheses but admits
+      no colouring with three colours.
+acknowledgements: Lean contributors, Comparator and Nanoda developers. Source authors and AI assistance
+  are listed above.
